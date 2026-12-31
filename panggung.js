@@ -1,0 +1,7 @@
+// Panggung: semua isi game digambar di bidang logis lalu diskalakan. Komputer 16:9; HP mengisi layar sampai 2,2:1 dan diputar otomatis saat tegak.
+'use strict';
+const Panggung = { w: 1280, h: 720, k: 1, putar: false,
+  ukur() { const W = innerWidth, H = innerHeight; this.putar = H > W && matchMedia('(pointer:coarse)').matches; const a = this.putar ? H : W, b = this.putar ? W : H, hp = matchMedia('(pointer:coarse)').matches, asp = hp ? Math.max(16 / 9, Math.min(2.2, a / b)) : 16 / 9, lebar = Math.min(a, b * asp); if (hp) { this.h = Math.max(480, Math.min(720, lebar / asp)); this.w = this.h * asp; } else { this.w = Math.max(980, Math.min(1500, lebar)); this.h = this.w * 9 / 16; } this.k = lebar / this.w; const s = document.getElementById('panggung').style; s.width = this.w + 'px'; s.height = this.h + 'px'; s.transform = `translate(-50%,-50%) ${this.putar ? 'rotate(90deg)' : ''} scale(${this.k})`; },
+  titik(e) { const x = (e.clientX - innerWidth / 2) / this.k, y = (e.clientY - innerHeight / 2) / this.k; return this.putar ? [y + this.w / 2, -x + this.h / 2] : [x + this.w / 2, y + this.h / 2]; },
+  async penuh() { try { if (document.fullscreenElement) return void await document.exitFullscreen(); await document.documentElement.requestFullscreen(); } catch (e) { return false; } try { await screen.orientation.lock('landscape'); } catch (e) { } return true; } };
+Panggung.ukur(); addEventListener('resize', () => Panggung.ukur());
