@@ -2,10 +2,13 @@
 'use strict';
 const rb = n => n * 1000;
 // harga[i] = biaya naik ke level i + 1; mulai = level awal; gaji = upah per hari di tiap level
+const KEND = { nama: ['', 'Otoped', 'Sepeda butut', 'Motor matic', 'Drone tumpang', 'Pintu ajaib'], laju: [0, 6.4, 9, 14, 22, 22], pose: ['', 'otoped', 'sepeda', 'motor', 'motor', 'diam'], kurir: [1, 1, .88, .7, .55, .4] };
 const NAIK = {
   gerobak: { app: 'toko', nama: 'Gerobak', mulai: 0, harga: [rb(150), rb(500), rb(1500), rb(4000), rb(10000)], sebut: ['Gerobak lebar', 'Lapak di rumput', 'Kios street food', 'Ruko sendiri', 'Rumah makan pekarangan'], dasar: 'Gerobak biru' },
   gas: { app: 'toko', nama: 'Gas LPG', mulai: 1, harga: [0, rb(80), rb(200), rb(450), rb(1000)], sebut: ['Melon 3 kg', 'Tabung 5 kg', 'Tabung 12 kg', 'Tabung ganda', 'Tabung 50 kg'], efek: l => `${GAS_ISI[l - 1]} porsi, mie matang ${GAS_MATANG[l - 1].toLocaleString('id-ID')} detik` },
   freezer: { app: 'toko', nama: 'Freezer', mulai: 0, harga: [rb(120), rb(300), rb(650), rb(1300), rb(2600)], sebut: ['Freezer peti', 'Freezer besar', 'Lemari dingin', 'Showcase ganda', 'Ruang pendingin'], dasar: 'Kotak es' },
+  mejaes: { app: 'toko', nama: 'Meja minuman', mulai: 1, harga: [0, rb(90), rb(280), rb(900), rb(2800)], sebut: ['Meja es', 'Meja es lebar', 'Bar minuman', 'Kedai jus', 'Bar premium'] },
+  kendaraan: { app: 'toko', nama: 'Kendaraan', mulai: 1, harga: [0, rb(120), rb(600), rb(2500), rb(7000)], sebut: KEND.nama.slice(1) },
   penjaga: { app: 'toko', nama: 'Penjaga', mulai: 0, sewa: 1, harga: [rb(40), rb(80), rb(160), rb(320), rb(600)], gaji: [rb(15), rb(30), rb(55), rb(90), rb(140)], sebut: ['Hansip Udin', 'Satpam Bowo', 'Jawara Jampang', 'Pegulat Togar', 'Komandan Baja'], efek: l => `Tangkap yang kabur ${[35, 50, 68, 85, 100][l - 1]}%, kuat lawan ormas level ${l}` },
   borongan: { app: 'skill', nama: 'Racik borongan', mulai: 1, harga: [0, rb(120), rb(400), rb(1500), rb(5000)] },
   cepat: { app: 'skill', nama: 'Tangan cepat', mulai: 1, harga: [0, rb(60), rb(150), rb(350), rb(800)], efek: l => `${l > 1 ? `Aduk dan cuci ${(l - 1) * 35}% lebih cepat` : 'Kecepatan biasa'}${POTONG_X[l - 1] > 1 ? `, sekali potong ${POTONG_X[l - 1]} irisan` : ''}` },

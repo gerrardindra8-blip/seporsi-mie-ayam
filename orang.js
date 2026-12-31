@@ -124,6 +124,7 @@ function gerak(p, dt, t) {
   if (p.pose === 'duduk' || p.pose === 'makan') { lU = rU = -1.48; lL = rL = 1.42; turun = -.385; bd = .1; aU = bU = -.55; aL = bL = -.95; }
   if (p.pose === 'makan') { const m = s(t * 2.3 + f), u = clamp(m * 1.6, 0, 1); aU = -.75; aL = -1.0; az = .12; bU = -.72 - u * .42; bL = -1.05 - u * .95; bz = -.12; kx = .3 - u * .18; bd = .2; }
   if (p.pose === 'sepeda') { const c = p.kayuh || 0; turun = .07; lU = -.98 + s(c) * .4; rU = -.98 - s(c) * .4; lL = 1.18 - s(c + .7) * .42; rL = 1.18 + s(c + .7) * .42; bd = .3; aU = bU = -1.02; aL = bL = -.3; az = .02; bz = -.02; kx = -.12; }
+  if (p.pose === 'otoped') { const c = p.kayuh || 0; turun = -.15; lU = s(c) * .42 - .05; lL = .25 + Math.max(0, s(c + 1)) * .5; rU = -.12; rL = .2; bd = .1; aU = bU = -.78; aL = bL = -.42; az = -.02; bz = .02; }
   if (p.pose === 'motor') { turun = .03; lU = rU = -1.2; lL = rL = 1.2; bd = .08; aU = bU = -.98; aL = bL = -.42; az = -.1; bz = .1; }
   if (p.pose === 'bonceng') { turun = .07; lU = rU = -1.18; lL = rL = 1.3; bd = .06; aU = bU = -.72; aL = bL = -.85; az = .06; bz = -.06; }
   if (p.bawa) { aU = bU = -.55; aL = bL = -1.12; az = .16; bz = -.16; }
