@@ -6,9 +6,9 @@ const TEMPAT = [
   { xl: -1.25, xr: 1.25, dL: 0, dR: 0, spd: [3.8, 2.7], ruang: 3 },
   { xl: -1.5, xr: 1.95, dL: .16, dR: .12, spd: [3.9, 2.8], ruang: 3.4 },
   { xl: -1.6, xr: 2.3, dL: .3, dR: .24, spd: [3.5, 3.5], ruang: 4 },
-  { xl: -1.6, xr: 2.7, dL: .3, dR: .24, spd: [3.7, 3.5], ruang: 4.6 },
-  { xl: -1.6, xr: 2.5, dL: .3, dR: .24, spd: [8.4, -1.2], ruang: 5 },
-  { xl: -1.6, xr: 2.5, dL: .3, dR: .24, spd: [3.6, 3.3], ruang: 5 }];
+  { xl: -1.78, xr: 2.75, dL: .5, dR: .4, spd: [3.7, 3.5], ruang: 4.6 },
+  { xl: -2.02, xr: 2.6, dL: .75, dR: .6, spd: [8.4, -1.2], ruang: 5 },
+  { xl: -2.02, xr: 2.6, dL: .75, dR: .6, spd: [3.6, 3.3], ruang: 5 }];
 // meja makan: dua yang pertama selalu ada, sisanya bertambah tiap level
 const MEJA0 = [[-3.05, -1.95], [3.15, -1.95]], MEJAX = [[], [], [[-5.6, .2], [5.6, .2]], [[-5.6, .2], [5.6, .2], [-5.6, 2.6], [5.6, 2.6]], [[-5.6, .2], [5.6, .2], [-5.6, 2.6], [5.6, 2.6], [-5.6, 4.95], [5.6, 4.95]], [[-5.6, .2], [5.6, .2], [-5.6, 2.6], [5.6, 2.6], [-8.8, .2], [8.8, .2], [-8.8, 2.6], [8.8, 2.6], [-11.9, 1.4], [11.9, 1.4]]];
 const jumlahMeja = l => 2 + MEJAX[l].length;
@@ -94,6 +94,8 @@ function buatTempat(l) {
   q.rintang.push([1.58, 3.6, .6, 2.1]); if (l < 3) { const g = new G(); payungBesar(g, 2.72, 1.35, 1.35, '#3fa9c9', '#fffaf0', 2.42); tambah(g, .7, 4); q.teduh.push([1.5, 3.9, .1, 2.6]); }
   for (const [x, y, z, s, c] of HP ? H.filter((_, i) => i % 2 < 1) : H) { tambahHalo(o, x, y, z, s, c); q.halo.push(halo[halo.length - 1]); } q.teduh = q.teduh.slice(-13); return q;
 }
+/* ---------- dapur bantu: satu tungku untuk tiap koki ---------- */
+function dapurKoki() { const o = new T.Group(), L = []; [-.95, 0, .95].forEach((x, i) => { const g = new G(), R = rng(i + 3); g.box(.93, .74, .5, '#dfe6ea', x, .43, 3.15); g.box(.95, .04, .54, '#f6f9fa', x, .82, 3.15); g.box(.8, .5, .02, ['#e2503c', '#2f86d8', '#4aa86a'][i], x, .44, 2.89); g.cyl(.17, .165, .2, '#c9d2d7', x - .22, .95, 3.17, 0, 0, 0, 24); g.cyl(.155, .155, .01, '#f0e4bd', x - .22, 1.045, 3.17, 0, 0, 0, 24); g.cyl(.12, .15, .03, '#33363f', x - .22, .85, 3.17, 0, 0, 0, 18); g.bola(.05, '#ff8a3a', x - .22, .845, 3.0, 2, .4, .6, 1.6); g.box(.36, .02, .3, '#d9a467', x + .22, .85, 3.12); for (let k = 0; k < 9; k++) g.add(new T.SphereGeometry(.03, 8, 6), k % 2 ? '#4f9c3b' : '#a9602c', mat(x + .12 + R() * .2, .87, 3.03 + R() * .18, R(), R() * 6, 0, 1.2, .4, .8)); for (let k = 0; k < 4; k++) { g.cyl(.075, .045, .045, '#fffdf7', x + .36, .87 + k * .02, 3.3, 0, 0, 0, 16); } g.tulang([x - .1, .98, 3.17], [x + .06, 1.16, 3.24], .008, '#b87a45'); const b = benda(g); b.visible = false; o.add(b); L.push(b); }); return { o, set(a) { L.forEach((b, i) => b.visible = !!a[i]); } }; }
 /* ---------- perancah dan bahan bangunan selama renovasi ---------- */
 function proyek() { const g = new G(), K = '#e8a52c'; for (const x of [0, 1.1]) for (const z of [0, .7]) g.cyl(.025, .025, 2.3, K, x, 1.15, z, 0, 0, 0, 8); for (const y of [.7, 1.5]) { for (const z of [0, .7]) g.tulang([0, y, z], [1.1, y, z], .02, K); for (const x of [0, 1.1]) g.tulang([x, y, 0], [x, y, .7], .02, K); } g.tulang([0, .1, 0], [1.1, 1.5, 0], .016, K); g.box(1.3, .05, .7, '#c98a52', .55, 1.55, .35); for (let i = 0; i < 5; i++) g.box(1.5, .06, .16, i % 2 ? '#c98a52' : '#b87a45', 2.3, .05 + i * .065, .2 + (i % 2) * .04, 0, 0, i * .05); for (let i = 0; i < 4; i++) g.box(.5, .16, .34, '#d8d2c6', 2.2 + (i % 2) * .56, .1 + (i >> 1) * .17, .9, 0, 0, i * .1); for (const [x, z] of [[-.5, -.4], [1.5, -.5], [3.2, -.3]]) { g.cyl(.02, .15, .46, '#ff7a2c', x, .25, z, 0, 0, 0, 14); g.cyl(.09, .11, .08, '#ffffff', x, .24, z, 0, 0, 0, 14); g.box(.36, .03, .36, '#ff7a2c', x, .015, z); } return benda(g); }
 const GAYA_TUKANG = [{ baju: '#e8792c', celana: '#3a4a6a', rambut: '#231a1c', rambutGaya: 'poni', kulit: KULIT[2], sepatu: '#6a4a2c' }, { baju: '#f2c53a', celana: '#4a4a52', rambut: '#231a1c', rambutGaya: 'poni', kulit: KULIT[1], sepatu: '#6a4a2c', kumis: 1 }];
