@@ -1,7 +1,7 @@
 // Kota: langit bergradasi waktu, simpang tiga dengan jalan raya berpohon, taman dan situ, lalu lintas.
 'use strict';
 const AX = 1.4, JL = 4.6; // sumbu jalan raya dan setengah lebarnya
-Object.assign(U, { uAngin: { value: 1 }, uSky: { value: new T.Vector3(1, 0, 0) }, uAirA: { value: new T.Color() }, uAirB: { value: new T.Color() }, uMata: { value: new T.Vector3(0, 1, 0) }, uMataW: { value: new T.Color() } });
+Object.assign(U, { uMd: { value: 0 }, uAngin: { value: 1 }, uSky: { value: new T.Vector3(1, 0, 0) }, uAirA: { value: new T.Color() }, uAirB: { value: new T.Color() }, uMata: { value: new T.Vector3(0, 1, 0) }, uMataW: { value: new T.Color() } });
 U.uKotor.value = .06; U.uBasah.value = .1;
 /* ---------- langit: siang, senja, malam ---------- */
 const LANGIT = [
@@ -10,7 +10,7 @@ const LANGIT = [
   { id: 'malam', atas: '#111a55', tengah: '#2b3a94', bawah: '#6a5fb0', aTerang: '#8b98e2', aTengah: '#5663b8', aGelap: '#2b3680', kota: '#283272', nyala: 1, awan: .9 }
 ];
 const langitTex = LANGIT.map(l => { const t = new T.CanvasTexture(lukisLangit(l, HP ? 2048 : 4096, HP ? 512 : 1024)); t.minFilter = T.LinearFilter; t.generateMipmaps = false; t.wrapS = T.RepeatWrapping; return t; });
-const langit = new T.Mesh(new T.SphereGeometry(900, 48, 24, 0, TAU, 0, Math.PI * .53), new T.ShaderMaterial({ side: T.BackSide, depthWrite: false, fog: false, uniforms: { a: { value: langitTex[0] }, b: { value: langitTex[1] }, c: { value: langitTex[2] }, w: U.uSky, m: U.uMata, mw: U.uMataW, uT: U.uT }, vertexShader: 'varying vec2 v;varying vec3 p;void main(){v=uv;p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying vec2 v;varying vec3 p;uniform sampler2D a,b,c;uniform vec3 w,m,mw;uniform float uT;void main(){vec2 u=vec2(v.x+.24,v.y);vec3 k=texture2D(a,u).rgb*w.x+texture2D(b,u).rgb*w.y+texture2D(c,u).rgb*w.z;float d=max(dot(normalize(p),normalize(m)),0.);k+=mw*(pow(d,900.)*1.6+pow(d,60.)*.35+pow(d,8.)*.16);gl_FragColor=vec4(k,1.);}' }));
+const langit = new T.Mesh(new T.SphereGeometry(900, 48, 24, 0, TAU, 0, Math.PI * .53), new T.ShaderMaterial({ side: T.BackSide, depthWrite: false, fog: false, uniforms: { a: { value: langitTex[0] }, b: { value: langitTex[1] }, c: { value: langitTex[2] }, w: U.uSky, m: U.uMata, mw: U.uMataW, uT: U.uT, md: U.uMd }, vertexShader: 'varying vec2 v;varying vec3 p;void main(){v=uv;p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying vec2 v;varying vec3 p;uniform sampler2D a,b,c;uniform vec3 w,m,mw;uniform float uT,md;void main(){vec2 u=vec2(v.x+.24,v.y);vec3 k=texture2D(a,u).rgb*w.x+texture2D(b,u).rgb*w.y+texture2D(c,u).rgb*w.z;float d=max(dot(normalize(p),normalize(m)),0.);k+=mw*(pow(d,900.)*1.6+pow(d,60.)*.35+pow(d,8.)*.16);k=mix(k,vec3(dot(k,vec3(.3,.5,.2)))*vec3(.74,.8,.9),md*.72);gl_FragColor=vec4(k,1.);}' }));
 langit.renderOrder = -5; langit.frustumCulled = false;
 
 /* ---------- lantai ---------- */
@@ -46,11 +46,13 @@ const mPohonBayang = new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking,
 function rimbun(n, seed, uk) { const R = rng(seed), B = [[0, 5.4, 0, 2]]; for (let i = 0; i < n; i++) { const a = i / n * TAU + R(), d = 1.5 + R() * .9; B.push([Math.cos(a) * d, 4.6 + R() * 1.6, Math.sin(a) * d, 1.25 + R() * .55]); } B.push([.3, 6.7, -.2, 1.35]); return geoDaun(B, HP ? 26 : 52, uk, seed); }
 function tanam(sc, geo, m, L, bay) { const seg = (geo.index ? geo.index.count : geo.attributes.position.count) / 3, B = new Map(), sel = seg * L.length > 12000 ? 26 : 1e6; for (const l of L) { const k = Math.floor(l[0] / sel) + ',' + Math.floor(l[2] / sel); (B.get(k) || B.set(k, []).get(k)).push(l); } let q; if (!geo.boundingSphere) geo.computeBoundingSphere(); const rg = geo.boundingSphere.radius + geo.boundingSphere.center.length();
   for (const D of B.values()) { let g = geo; if (B.size > 1) { g = new T.BufferGeometry(); for (const k in geo.attributes) g.setAttribute(k, geo.attributes[k]); if (geo.index) g.setIndex(geo.index); const b = new T.Box3(); let ms = 0; for (const [x, y, z, , sk, sy] of D) { b.expandByPoint(new T.Vector3(x, y, z)); ms = Math.max(ms, sk, sy || 0); } g.boundingSphere = b.getBoundingSphere(new T.Sphere()); g.boundingSphere.radius += rg * ms + .5; g.boundingBox = b; }
-    q = new T.InstancedMesh(g, m, D.length); const M = new T.Object3D(); D.forEach(([x, y, z, ry, s, sy, w], i) => { M.position.set(x, y, z); M.rotation.y = ry; M.scale.set(s, sy || s, s); M.updateMatrix(); q.setMatrixAt(i, M.matrix); q.setColorAt(i, col(w || '#ffffff')); }); q.castShadow = !!bay; q.receiveShadow = m !== mPohon; if (m === mPohon) q.customDepthMaterial = mPohonBayang; q.frustumCulled = B.size > 1; sc.add(q); } return q; }
+    q = new T.InstancedMesh(g, m, D.length); const M = new T.Object3D(); D.forEach(([x, y, z, ry, s, sy, w], i) => { M.position.set(x, y, z); M.rotation.y = ry; M.scale.set(s, sy || s, s); M.updateMatrix(); q.setMatrixAt(i, M.matrix); q.setColorAt(i, col(w || '#ffffff')); }); q.castShadow = !!bay; q.receiveShadow = m !== mPohon; if (m === mPohon) q.customDepthMaterial = mPohonBayang; q.frustumCulled = B.size > 1; sc.add(q); if (kotaI.buka) kotaI.push(q); } return q; }
+const kotaI = []; // tanaman dan perabot kota yang bisa disingkirkan saat tempat jualan membesar
 const halo = []; function tambahHalo(sc, x, y, z, s, w) { const h = new T.Sprite(new T.SpriteMaterial({ map: mGlow.map, color: w, blending: T.AdditiveBlending, depthWrite: false, transparent: true, fog: false })); h.position.set(x, y, z); h.scale.setScalar(s); h.userData.w = col(w); sc.add(h); halo.push(h); }
 
 const POHON = []; // [x, z, jari-jari] untuk tabrakan saat jalan bebas
 function bangunKota(sc) {
+  kotaI.buka = 1;
   sc.add(langit); const mP = mLantai(tPaver, .22), mA = mLantai(tAspal, .3), mR = mLantai(tRumput, .35), F = 215;
   lantai(sc, mP, -F, F, -3.7, 4.6, 0, 4); lantai(sc, mA, -F, F, -12.7, -3.95, -.15, 7); lantai(sc, mA, AX - JL, AX + JL, -F, -12.6, -.149, 7, 1);
   for (const [a, b] of [[-F, AX - JL - .25], [AX + JL + .25, F]]) { lantai(sc, mP, a, b, -16.4, -12.95, 0, 4); lantai(sc, mR, a, b, -F, -16.4, -.02, 5); } lantai(sc, mP, AX - JL - 4, AX - JL - .25, -F, -16.4, 0.004, 4, 1); lantai(sc, mP, AX + JL + .25, AX + JL + 4, -F, -16.4, .004, 4, 1);
@@ -92,6 +94,7 @@ function bangunKota(sc) {
   // tiang listrik dan kabel
   tanam(sc, geoTiang(), mVC, [[-19, 0, -3.3, E / 2, 1], [21, 0, -3.3, E / 2, 1], [AX + JL + 2.8, 0, -16.8, E, 1], [AX + JL + 2.8, 0, -45, E, 1], [AX + JL + 2.8, 0, -75, E, 1]], 1);
   const kp = []; const kabel = (a, b, sg) => { let l; for (let i = 0; i <= 14; i++) { const u = i / 14, q = [lerp(a[0], b[0], u), lerp(a[1], b[1], u) - Math.sin(u * E) * sg, lerp(a[2], b[2], u)]; if (l) kp.push(...l, ...q); l = q; } }; for (let i = 0; i < 4; i++) { const y = 9.1 - (i % 2) * .7; kabel([-19 + i * .1, y, -3.3 + i * .3 - .5], [21, y, -3.3 + i * .3 - .5], 1.1 + i * .12); kabel([AX + JL + 2.4 + i * .3, y, -16.8], [AX + JL + 2.4 + i * .3, y, -45], .8 + i * .15); kabel([AX + JL + 2.4 + i * .3, y, -45], [AX + JL + 2.4 + i * .3, y, -75], .8); } const kg = new T.BufferGeometry(); kg.setAttribute('position', new T.Float32BufferAttribute(kp, 3)); sc.add(new T.LineSegments(kg, new T.LineBasicMaterial({ color: 0x3a3844 })));
+  kotaI.buka = 0;
 }
 
 /* ---------- lalu lintas ---------- */
