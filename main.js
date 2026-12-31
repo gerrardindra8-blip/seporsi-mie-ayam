@@ -4,7 +4,7 @@
 const $ = i => document.getElementById(i), V3 = T.Vector3, tenang = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const ingat = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem('gmab.' + k)); localStorage.setItem('gmab.' + k, JSON.stringify(v)); } catch (e) { return null; } };
 const rp = n => 'Rp' + Math.round(n).toLocaleString('id-ID'), acak = a => a[Math.random() * a.length | 0];
-const maju = (p, t) => new Promise(r => { $('mt').textContent = t; setTimeout(r, 30); });
+const maju = (p, t) => new Promise(r => { $('mb').style.width = p + '%'; $('mt').textContent = t; setTimeout(r, 30); });
 
 async function mulaiSemua() {
 let rd; try { rd = new T.WebGLRenderer({ canvas: $('c'), antialias: false, powerPreference: 'high-performance' }); } catch (e) { $('mt').textContent = 'Browser ini tidak mendukung WebGL, jadi game tidak bisa jalan.'; return; }
