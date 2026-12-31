@@ -5,14 +5,17 @@ const rb = n => n * 1000;
 const NAIK = {
   gerobak: { app: 'toko', nama: 'Gerobak', mulai: 0, harga: [rb(150), rb(400), rb(900), rb(2000), rb(4500)], sebut: ['Gerobak lebar', 'Lapak di rumput', 'Kios street food', 'Ruko sendiri', 'Rumah makan pekarangan'], dasar: 'Gerobak biru' },
   gas: { app: 'toko', nama: 'Gas LPG', mulai: 1, harga: [0, rb(80), rb(200), rb(450), rb(1000)], sebut: ['Melon 3 kg', 'Tabung 5 kg', 'Tabung 12 kg', 'Tabung ganda', 'Tabung 50 kg'], efek: l => `${GAS_ISI[l - 1]} porsi, mie matang ${GAS_MATANG[l - 1].toLocaleString('id-ID')} detik` },
+  freezer: { app: 'toko', nama: 'Freezer', mulai: 0, harga: [rb(120), rb(300), rb(650), rb(1300), rb(2600)], sebut: ['Freezer peti', 'Freezer besar', 'Lemari dingin', 'Showcase ganda', 'Ruang pendingin'], dasar: 'Kotak es' },
   penjaga: { app: 'toko', nama: 'Penjaga', mulai: 0, sewa: 1, harga: [rb(40), rb(80), rb(160), rb(320), rb(600)], gaji: [rb(15), rb(30), rb(55), rb(90), rb(140)], sebut: ['Hansip Udin', 'Satpam Bowo', 'Jawara Jampang', 'Pegulat Togar', 'Komandan Baja'], efek: l => `Tangkap yang kabur ${[35, 50, 68, 85, 100][l - 1]}%, kuat lawan ormas level ${l}` },
   borongan: { app: 'skill', nama: 'Racik borongan', mulai: 1, harga: [0, rb(120), rb(300), rb(700), rb(1500)], efek: l => l > 1 ? `Sekali racik, ${l} mangkuk sekaligus` : 'Satu racikan, satu mangkuk' },
   cepat: { app: 'skill', nama: 'Tangan cepat', mulai: 1, harga: [0, rb(60), rb(150), rb(350), rb(800)], efek: l => `${l > 1 ? `Aduk dan cuci ${(l - 1) * 35}% lebih cepat` : 'Kecepatan biasa'}${POTONG_X[l - 1] > 1 ? `, sekali potong ${POTONG_X[l - 1]} irisan` : ''}` },
   ramah: { app: 'skill', nama: 'Ramah', mulai: 1, harga: [0, rb(60), rb(150), rb(350), rb(800)], efek: l => l > 1 ? `Pembeli ${(l - 1) * 15}% lebih sabar, tip +${(l - 1) * 25}%` : 'Kesabaran dan tip biasa' },
   tawar: { app: 'skill', nama: 'Jago tawar', mulai: 1, harga: [0, rb(60), rb(150), rb(350), rb(800)], efek: l => l > 1 ? `Belanja lebih murah ${(l - 1) * 5}%` : 'Belanja harga biasa' },
+  segar: { app: 'skill', nama: 'Jago minuman', mulai: 1, harga: [0, rb(60), rb(150), rb(350), rb(800)] },
   cuci: { app: 'karyawan', nama: 'Tukang cuci', orang: 'Ujang', mulai: 0, sewa: 1, harga: [rb(50), rb(90), rb(180), rb(350), rb(700)], gaji: [rb(10), rb(18), rb(28), rb(40), rb(60)], jeda: [14, 11, 8, 5.5, 3.5], efek: l => `Cuci satu mangkuk tiap ${KERJA('cuci', l)} detik` },
   potong: { app: 'karyawan', nama: 'Tukang potong', orang: 'Neng Rina', mulai: 0, sewa: 1, harga: [rb(50), rb(90), rb(180), rb(350), rb(700)], gaji: [rb(10), rb(18), rb(28), rb(40), rb(60)], jeda: [16, 12, 9, 6, 4], efek: l => `Potong satu bahan tiap ${KERJA('potong', l)} detik` },
   koki: { app: 'karyawan', nama: 'Koki bantu', orang: 'Mas Dedi', mulai: 0, sewa: 1, harga: [rb(120), rb(200), rb(400), rb(800), rb(1600)], gaji: [rb(20), rb(35), rb(55), rb(80), rb(120)], jeda: [34, 27, 21, 16, 11], efek: l => `Melayani satu pembeli tiap ${KERJA('koki', l)} detik, juga saat kamu pergi` },
+  minum: { app: 'karyawan', nama: 'Tukang minuman', orang: 'Mbak Lala', mulai: 0, sewa: 1, harga: [rb(60), rb(110), rb(220), rb(420), rb(850)], gaji: [rb(10), rb(18), rb(28), rb(42), rb(65)], jeda: [16, 12, 9, 6, 4] },
   belanja: { app: 'karyawan', nama: 'Kurir belanja', orang: 'Bang Jali', mulai: 0, sewa: 1, harga: [rb(80), rb(140), rb(260), rb(500), rb(1000)], gaji: [rb(15), rb(25), rb(40), rb(60), rb(90)], jeda: [40, 32, 25, 18, 12], efek: l => `Beli satu bahan yang tipis tiap ${KERJA('belanja', l)} detik` }
 };
 const KERJA = (k, l) => NAIK[k].jeda[l - 1].toLocaleString('id-ID');
@@ -42,6 +45,7 @@ const GAYA_JAGA = [
   { baju: '#c9402c', celana: '#2a2f3a', rambut: '#1d1618', rambutGaya: 'poni', kulit: '#b07a52', sepatu: '#23232b', gemuk: 1, tinggi: 1.2 },
   { baju: '#1d1e26', dalam: '#f4f1e8', kerah: '#e0b23a', celana: '#1d1e26', lengan: 'panjang', rambut: '#c9ccd2', rambutGaya: 'poni', kulit: '#a5704a', sepatu: '#111', gemuk: 1, kumis: 1, tinggi: 1.26 }];
 const GAYA_KERJA = {
+  minum: { baju: '#7fd0e0', celana: '#33485a', celemek: '#fff6e6', rambut: '#4a2f2a', rambutGaya: 'panjang', cewek: 1, bawah: 'rok', kulit: KULIT[0] },
   cuci: { baju: '#e9b23a', celana: '#3f4a63', celemek: '#4f8f86', rambut: '#231a1c', rambutGaya: 'topi', topi: '#1f58a8', kulit: KULIT[1] },
   potong: { baju: '#d98aa0', celana: '#5a4a6a', celemek: '#f4ead2', rambut: '#f0d9c0', rambutGaya: 'hijab', cewek: 1, lengan: 'panjang', bawah: 'rok', rokPanjang: 1, kulit: KULIT[0] },
   koki: { baju: '#fbf8f0', celana: '#33384a', celemek: '#c9402c', rambut: '#231a1c', rambutGaya: 'peci', topi: '#fbf8f0', lengan: 'panjang', kulit: KULIT[1] },
