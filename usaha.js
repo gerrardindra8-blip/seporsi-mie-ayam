@@ -26,7 +26,7 @@ const NAIK = {
 };
 const GAS_ISI = [14, 30, 70, 160, 400], GAS_HARGA = [rb(18), rb(32), rb(60), rb(110), rb(220)], GAS_MATANG = [5, 4.4, 3.8, 3.2, 2.6], POTONG_X = [1, 1, 2, 2, 3], SEKALI = [1, 1, 2, 4, 6];
 // per level: mangkuk sekali racik; per level gerobak: panjang antrean, mangkuk bersih, dan wadah bahan
-const PANCI_N = [3, 6, 10, 15, 20], PANCI_S = [1, 1.04, 1.08, 1.12, 1.16], BOR = [1, 2, 5, 10, 20], ANTRE_N = [1, 3, 6, 10, 15, 19], MANGKUK_N = [6, 9, 18, 34, 60, 80], WADAH_N = [15, 25, 45, 80, 140, 220], ORANG_N = [0, 14, 18, 26, 34, 40];
+const PANCI_N = [3, 6, 10, 15, 20], PANCI_S = [1, 1.04, 1.08, 1.12, 1.16], BOR = [1, 2, 5, 10, 20], ANTRE_N = [1, 3, 6, 10, 15, 19], MANGKUK_N = [6, 9, 18, 34, 60, 80], WADAH_N = [15, 35, 65, 120, 200, 320], ORANG_N = [0, 14, 18, 26, 34, 40];
 // bahan premium: resep dibeli dulu di HP, bahannya dijual di lapak Juragan Laut
 const PREM = {
   kambing: { nama: 'Kambing', menu: 'kambing', beli: rb(25), jual: rb(8), harga: [rb(60), rb(90), rb(150), rb(240), rb(360)] },
