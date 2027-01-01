@@ -110,7 +110,7 @@ function buatTempat(l) {
     for (const s of [-1, 1]) for (let i = 0; i < 8; i++) g.cyl(.34, .36, .05, '#d5cdc2', s * (4.1 + i * .9), .05, -1.0 + (i > 3 ? .1 : 0) + Math.sin(i * 1.7) * .08, 0, i, 0, 9); for (const s of [-1, 1]) for (let i = 0; i < 5; i++) { g.cyl(.3, .32, .05, '#d5cdc2', s * 4.1, .05, -.3 + i * .75, 0, i, 0, 9); g.cyl(.3, .32, .05, '#d5cdc2', s * 7.2, .05, -.3 + i * .75, 0, i, 0, 9); } tambah(g, .5, 0);
     g = new G(); for (const s of [-1, 1]) { g.cyl(.045, .05, 3.2, J, s * 9.35, 1.6, -.85, 0, 0, 0, 8); g.cyl(.045, .05, 3.2, J, s * 9.35, 1.6, 3.95, 0, 0, 0, 8); lampuRentang(g, [s * 3.3, 2.9, -.95], [s * 9.35, 3.15, -.85], 11, .4, H); lampuRentang(g, [s * 3.3, 2.9, 3.9], [s * 9.35, 3.15, 3.95], 11, .4, H); lampuRentang(g, [s * 9.35, 3.15, -.85], [s * 9.35, 3.15, 3.95], 8, .3, H); } tambah(g, 1.4, 0); g = new G(); tirai(g, xl - .5, xr + .5, 2.78, -1.7, 2.45, -2.6, '#6fa546', '#fffaf0'); tambah(g, 1, 2.5);
     barang(xr + .1); mj('kayu'); q.rintang.push([-6.6, 6.6, 5.9, 12.5], [-14.4, -13.9, -1, 11], [13.9, 14.4, -1, 11]); q.teduh.push([-3.8, 3.8, -2.7, 4.6]); q.bersih = { v: [-15, 15], r: [-15, 15, -1.9, 13.6] }; }
-  q.rintang.push([1.58, 3.6, .6, 2.1], [kasX(l) - .5, kasX(l) + .5, -.78, -.18]); if (l < 1) { const g = new G(); payungBesar(g, 2.72, 1.35, 1.35, '#3fa9c9', '#fffaf0', 2.42); tambah(g, .7, 4); q.teduh.push([1.5, 3.9, .1, 2.6]); }
+  if (!l) q.rintang.push([1.58, 3.6, .6, 2.1], [kasX(l) - .5, kasX(l) + .5, -.78, -.18]); else q.rintang.push([xr + .08, xr + .85, -.12, .36]); if (l < 1) { const g = new G(); payungBesar(g, 2.72, 1.35, 1.35, '#3fa9c9', '#fffaf0', 2.42); tambah(g, .7, 4); q.teduh.push([1.5, 3.9, .1, 2.6]); }
   for (const [x, y, z, s, c] of HP ? H.filter((_, i) => i % 2 < 1) : H) { tambahHalo(o, x, y, z, s, c); q.halo.push(halo[halo.length - 1]); } q.teduh = q.teduh.slice(-13); return q;
 }
 /* ---------- dapur koki: meja, panci, etalase, dan baki yang sama persis dengan meja depan ---------- */
@@ -136,9 +136,11 @@ function buatHujan(sc) { const N = HP ? 700 : 1500, R = rng(77), P = new Float32
   const o = new T.LineSegments(g, m); o.frustumCulled = false; o.visible = false; o.renderOrder = 7; sc.add(o); return { o, m }; }
 
 /* ---------- perabot bawaan tiap level: [jenis, x, z, arah x 45 derajat]; bisa dipindah, diputar, dan disimpan lewat mode dekor ---------- */
+const alatD = l => [['a_kasir', kasX(l), -.48, 0], ['a_potong', -2.15, 1.35, 2], ['a_cuci', -2.15, 2.7, 2], ['a_minum', 2.1, 1.35, 6], ['a_freezer', 3.22, 1.35, 6], ['a_koki', -.02, 3.3, 0]];
 function bawaanD(l, b = 0) { if (!l) return []; const C = TEMPAT[l], L = [], P = (x, z, w) => L.push(['payung_' + w, x, z + .36, 0]), M = l === 4 ? meja4(b) : [...MEJA0, ...MEJAX[l]];
   for (const [x, z] of M) L.push([l < 3 ? 'meja_lipat' : l === 4 && z > ZI4 ? 'meja_bulat' : 'meja_kayu', x, z, 0]);
   if (l === 2) M.forEach(([x, z], i) => P(x, z, i % 2 ? 'merah' : 'biru')); if (l === 3) M.forEach(([x, z], i) => P(x, z, i % 2 ? 'kuning' : 'merah')); if (l === 4) M.filter(m => m[1] > ZI4).forEach(([x, z], i) => P(x, z, i % 2 ? 'kuning' : 'merah')); if (l === 5) M.forEach(([x, z], i) => P(x, z, ['hijau', 'kuning', 'merah'][i % 3]));
+  for (const [k, x, z, r] of alatD(l)) L.push([k, x, z, r]);
   L.push(['papan', C.xl - [0, 1.32, 1.32, 1.34, 1.35, 1.5][l], [0, -.75, -.75, -.9, -1, -1.3][l], 0]);
   if (l === 4) for (const s of [-1, 1]) for (let i = 0; i < 4; i++) L.push(['lukisan', s * (X4(b) - .13), .9 + i * 2.5, s < 0 ? 6 : 2]);
   if (l === 5) { for (const [x, z, k] of [[-12.9, 4.6, ''], [13, 4.4, '_hijau'], [-7.3, 5.4, '_hijau'], [7.4, 5.2, ''], [-13.1, -.3, '_hijau'], [13.1, -.2, '_hijau']]) L.push(['pohon' + k, x, z, 0]); for (const [x, z] of [[-6.3, -1.1], [6.3, -1.1], [-10.4, 3.4], [10.4, 3.6], [-4.3, 4.4], [4.3, 4.4]]) L.push(['lentera', x, z, 0]); L.push(['kolam', -10.9, 5, 0]); }
