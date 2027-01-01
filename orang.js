@@ -119,13 +119,14 @@ const pakaiSudut = (t, x, y, z, a) => { const r = t.rotation; r.x += (x - r.x) *
 function gerak(p, dt, t) {
   const L = p.tl, a = 1 - Math.exp(-dt * 11), f = p.fase, s = Math.sin, n = s(t * 1.7 + f) * .018; let turun = 0;
   p.langkah = (p.langkah || 0) + dt * p.laju * 5.1; const w = p.langkah, v = p.laju > .05;
-  let lU = .02, lL = 0, rU = -.02, rL = 0, aU = .06, aL = -.16, bU = .06, bL = -.16, az = -.09, bz = .09, bd = 0, kx = 0, ky = 0;
+  let lU = .02, lL = 0, rU = -.02, rL = 0, aU = .06, aL = -.16, bU = .06, bL = -.16, az = -.09, bz = .09, bd = 0, kx = 0, ky = 0, aw = 0, kk = 0;
   if (v) { const A = .5; lU = -s(w) * A; rU = s(w) * A; lL = Math.max(0, s(w + 1.9)) * .85; rL = Math.max(0, s(w + 1.9 + Math.PI)) * .85; aU = s(w) * .42; bU = -s(w) * .42; aL = -.32; bL = -.32; turun = Math.abs(Math.cos(w)) * -.022 + .012; bd = .035; }
   if (p.pose === 'duduk' || p.pose === 'makan') { lU = rU = -1.48; lL = rL = 1.42; turun = -.385; bd = .1; aU = bU = -.55; aL = bL = -.95; }
   if (p.pose === 'makan') { const m = s(t * 2.3 + f), u = clamp(m * 1.6, 0, 1); aU = -.75; aL = -1.0; az = .12; bU = -.72 - u * .42; bL = -1.05 - u * .95; bz = -.12; kx = .3 - u * .18; bd = .2; }
   if (p.pose === 'sepeda') { const c = p.kayuh || 0; turun = .07; lU = -.98 + s(c) * .4; rU = -.98 - s(c) * .4; lL = 1.18 - s(c + .7) * .42; rL = 1.18 + s(c + .7) * .42; bd = .3; aU = bU = -1.02; aL = bL = -.3; az = .02; bz = -.02; kx = -.12; }
   if (p.pose === 'otoped') { const c = p.kayuh || 0; turun = -.15; lU = s(c) * .42 - .05; lL = .25 + Math.max(0, s(c + 1)) * .5; rU = -.12; rL = .2; bd = .1; aU = bU = -.78; aL = bL = -.42; az = -.02; bz = .02; }
   if (p.pose === 'motor') { turun = .03; lU = rU = -1.2; lL = rL = 1.2; bd = .08; aU = bU = -.98; aL = bL = -.42; az = -.1; bz = .1; }
+  if (p.pose === 'balap') { turun = .02; lU = rU = -1.32; lL = rL = 1.62; bd = .5; aU = bU = -1.16; aL = bL = -.3; az = -.06; bz = .06; kx = -.34; }
   if (p.pose === 'bonceng') { turun = .07; lU = rU = -1.18; lL = rL = 1.3; bd = .06; aU = bU = -.72; aL = bL = -.85; az = .06; bz = -.06; }
   if (p.bawa) { aU = bU = -.55; aL = bL = -1.12; az = .16; bz = -.16; }
   if (p.pose === 'pesan') { bU = -1.1 + s(t * 6) * .06; bL = -1.1; bz = .05; }
@@ -138,11 +139,13 @@ function gerak(p, dt, t) {
   if (p.pose === 'ember') { bU = -.85; bL = -.75; bz = -.05; kx = .06; }
   if (p.pose === 'palak') { aU = .35; aL = -1.35; az = -.75; bU = -.75 + s(t * 2.4) * .06; bL = -.85; bz = -.08; bd = -.03; kx = -.04; }
   if (p.pose === 'tuang') { aU = -.7; aL = -.7; bU = -1.35 + s(t * 3) * .05; bL = -.6; bz = -.2; kx = .28; bd = .12; }
+  // santun: tangan bertumpu di depan perut (karyawan); tegap: tangan di sabuk, siku terbuka, kaki renggang (penjaga)
+  const gm = p.o.gemuk, rehat = p.pose === 'santun' || p.pose === 'tegap'; if (p.pose === 'santun') { aU = gm ? -.71 : -.2; aL = gm ? -.3 : -.44; az = gm ? -.1 : -.13; aw = gm ? .75 : .81; bU = aU - .05; bL = aL; bz = -az; } if (p.pose === 'tegap') { aU = bU = gm ? -.15 : .21; aL = bL = gm ? -1.12 : -1.5; az = gm ? -.68 : -.63; bz = -az; aw = gm ? 1.01 : .87; kk = .1; turun = -.004; }
   const kj = p.jinjing && p.jinjing.visible && p.jinjing.parent === L[4] && p.jinjing; if (kj) { az = -.3; if (p.pose !== 'bonceng') { aU *= .35; aL = -.1; } }
-  if (p.o.gemuk) { if (p.pose === 'silang') { aU = -.78; bU = -.66; aL = bL = -1.2; az = .5; bz = -.5; } else { az -= .16; bz += .16; } }
+  if (gm && !rehat) { if (p.pose === 'silang') { aU = -.78; bU = -.66; aL = bL = -1.2; az = .5; bz = -.5; } else { az -= .16; bz += .16; } }
   if (p.lihat) { ky += clamp(p.lihat.y, -.8, .8); kx += p.lihat.x; }
   const r = L[0]; r.position.y += (.88 + turun - r.position.y) * a; pakaiSudut(r, 0, v ? s(w) * .07 : 0, 0, a); pakaiSudut(L[1], bd + n, v ? -s(w) * .12 : 0, 0, a); pakaiSudut(L[2], kx - bd * .5 - n, ky, s(t * .6 + f) * .025, a * .7);
-  pakaiSudut(L[3], aU, 0, az, a); pakaiSudut(L[4], aL, 0, 0, a); pakaiSudut(L[5], bU, 0, bz, a); pakaiSudut(L[6], bL, 0, 0, a); pakaiSudut(L[7], lU, 0, 0, a); pakaiSudut(L[8], lL, 0, 0, a); pakaiSudut(L[9], rU, 0, 0, a); pakaiSudut(L[10], rL, 0, 0, a);
+  pakaiSudut(L[3], aU, 0, az, a); pakaiSudut(L[4], aL, 0, aw, a); pakaiSudut(L[5], bU, 0, bz, a); pakaiSudut(L[6], bL, 0, -aw, a); pakaiSudut(L[7], lU, 0, -kk, a); pakaiSudut(L[8], lL, 0, 0, a); pakaiSudut(L[9], rU, 0, kk, a); pakaiSudut(L[10], rL, 0, 0, a);
   if (kj) { kj.quaternion.copy(L[0].quaternion).multiply(L[1].quaternion).multiply(L[3].quaternion).multiply(L[4].quaternion).invert(); kj.position.set(0, -.318 * kj.scale.y, 0).applyQuaternion(kj.quaternion); kj.position.y -= .3; kj.position.z += .012; kj.quaternion.multiply(qJinjing); }
   p.kedip -= dt; if (p.kedip < -.12) p.kedip = 1.5 + Math.random() * 3.5; { const l = p.lapis, sn = p.ekspresi === 2; l.senang.visible = sn; l.mulut.visible = sn; l.cemberut.visible = p.ekspresi === 3; l.senyum.visible = !sn && p.ekspresi !== 3; l.kedip.visible = !sn && p.kedip < 0; }
 }
