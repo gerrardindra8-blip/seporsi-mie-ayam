@@ -4,7 +4,7 @@ const rb = n => n * 1000;
 // harga[i] = biaya naik ke level i + 1; mulai = level awal; gaji = upah per hari di tiap level
 const KEND = { nama: ['', 'Otoped', 'Sepeda butut', 'Motor matic', 'Drone tumpang', 'Pintu ajaib'], laju: [0, 6.4, 9, 14, 22, 22], pose: ['', 'otoped', 'sepeda', 'motor', 'motor', 'diam'] }, MUATAN = [10, 16, 26, 44, 80];
 const NAIK = {
-  gerobak: { app: 'toko', nama: 'Gerobak', mulai: 0, harga: [rb(150), rb(500), rb(1500), rb(4000), rb(10000)], sebut: ['Gerobak lebar', 'Lapak di rumput', 'Kios street food', 'Ruko sendiri', 'Rumah makan pekarangan'], dasar: 'Gerobak biru' },
+  gerobak: { app: 'toko', nama: 'Gerobak', mulai: 0, harga: [rb(150), rb(500), rb(1500), rb(4000), rb(10000)], sebut: ['Gerobak lebar', 'Lapak di rumput', 'Kios street food', 'Ruko sendiri', 'Resto VIP tepi sungai'], dasar: 'Gerobak biru' },
   gas: { app: 'toko', nama: 'Gas LPG', mulai: 1, harga: [0, rb(80), rb(200), rb(450), rb(1000)], sebut: ['Melon 3 kg', 'Tabung 5 kg', 'Tabung 12 kg', 'Tabung ganda', 'Tabung 50 kg'], efek: l => `${GAS_ISI[l - 1]} porsi, mie matang ${GAS_MATANG[l - 1].toLocaleString('id-ID')} detik` },
   panci: { app: 'toko', nama: 'Baskom rebus', mulai: 1, harga: [0, rb(100), rb(350), rb(1200), rb(3500)], sebut: ['Baskom aluminium', 'Baskom besar', 'Baskom tembaga', 'Baskom baja', 'Baskom emas'] },
   freezer: { app: 'toko', nama: 'Freezer', mulai: 0, harga: [rb(120), rb(300), rb(650), rb(1300), rb(2600)], sebut: ['Freezer peti', 'Freezer besar', 'Lemari dingin', 'Showcase ganda', 'Ruang pendingin'], dasar: 'Kotak es' },
