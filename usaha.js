@@ -10,6 +10,7 @@ const NAIK = {
   freezer: { app: 'toko', nama: 'Freezer', mulai: 0, harga: [rb(100), rb(300), rb(800), rb(2200), rb(6000)], sebut: ['Freezer peti', 'Freezer besar', 'Lemari dingin', 'Showcase ganda', 'Ruang pendingin'], dasar: 'Kotak es' },
   mejaes: { app: 'toko', nama: 'Meja minuman', mulai: 1, harga: [0, rb(80), rb(300), rb(1100), rb(4000)], sebut: ['Meja es', 'Kotak es bening', 'Dispenser keran', 'Bar es otomatis', 'Bar premium'] },
   pisau: { app: 'toko', nama: 'Pisau potong', mulai: 1, harga: [0, rb(60), rb(240), rb(800), rb(3000)], sebut: ['Pisau dapur', 'Pisau santoku', 'Pisau chef', 'Pisau Damaskus', 'Parang emas'] },
+  tong: { app: 'toko', nama: 'Tong sampah', mulai: 1, harga: [0, rb(50), rb(180), rb(600), rb(2000)], sebut: ['Ember plastik', 'Tong beroda', 'Tong pilah dua', 'Tong pilah tiga', 'Bank sampah'] },
   mejakas: { app: 'toko', nama: 'Meja kasir', mulai: 1, harga: [0, rb(90), rb(350), rb(1300), rb(4500)], sebut: ['Laci tunai', 'Papan QRIS', 'Mesin tap NFC', 'Kasir layar sentuh', 'Kasir pindai wajah'] },
   kendaraan: { app: 'toko', nama: 'Kendaraan', mulai: 1, harga: [0, rb(120), rb(600), rb(2500), rb(8000)], sebut: KEND.nama.slice(1) },
   penjaga: { app: 'toko', nama: 'Penjaga', mulai: 0, sewa: 1, harga: [rb(50), rb(120), rb(300), rb(800), rb(2000)], gaji: [rb(10), rb(25), rb(55), rb(110), rb(220)], sebut: ['Hansip Udin', 'Satpam Bowo', 'Jawara Jampang', 'Pegulat Togar', 'Komandan Baja'], efek: l => `Tangkap yang kabur ${[35, 50, 68, 85, 100][l - 1]}%, kuat lawan ormas level ${l}` },
@@ -28,6 +29,7 @@ const NAIK = {
   waiter: { app: 'karyawan', nama: 'Waiter 1', orang: 'Mas Bagas', mulai: 0, sewa: 1, harga: [rb(70), rb(160), rb(400), rb(1100), rb(2800)], gaji: [rb(10), rb(20), rb(40), rb(80), rb(160)], jeda: [1, 1, 1, 1, 1], isi: [1, 2, 3, 4, 6] },
   waiter2: { app: 'karyawan', nama: 'Waiter 2', orang: 'Mbak Tika', mulai: 0, sewa: 1, harga: [rb(110), rb(220), rb(550), rb(1400), rb(3500)], gaji: [rb(10), rb(20), rb(40), rb(80), rb(160)], jeda: [1, 1, 1, 1, 1], isi: [1, 2, 3, 4, 6] },
   waiter3: { app: 'karyawan', nama: 'Waiter 3', orang: 'Mas Yoga', mulai: 0, sewa: 1, harga: [rb(180), rb(320), rb(750), rb(1800), rb(4500)], gaji: [rb(10), rb(20), rb(40), rb(80), rb(160)], jeda: [1, 1, 1, 1, 1], isi: [1, 2, 3, 4, 6] },
+  ob: { app: 'karyawan', nama: 'OB', orang: 'Mas Joko', mulai: 0, sewa: 1, harga: [rb(50), rb(120), rb(300), rb(900), rb(2400)], gaji: [rb(10), rb(20), rb(40), rb(80), rb(160)], jeda: [1, 1, 1, 1, 1], isi: [2, 3, 5, 8, 14] },
   belanja: { app: 'karyawan', nama: 'Kurir belanja', orang: 'Bang Jali', mulai: 0, sewa: 1, harga: [rb(80), rb(180), rb(450), rb(1200), rb(3200)], gaji: [rb(15), rb(30), rb(60), rb(110), rb(200)], jeda: [18, 13, 8, 4.5, 2.2], isi: [1, 1, 1, 1, 1] }
 };
 const WAITER_V = [2.2, 2.8, 3.6, 5, 7.5]; // langkah waiter, meter per detik
@@ -71,6 +73,7 @@ const GAYA_KERJA = {
   waiter: { baju: '#fbfbf6', dalam: '#c9402c', kerah: '#23252d', celana: '#23252d', celemek: '#2b2e38', rambut: '#2a1c1e', rambutGaya: 'poni', lengan: 'panjang', kulit: KULIT[1] },
   waiter2: { baju: '#fbfbf6', dalam: '#2f86d8', kerah: '#23252d', celana: '#23252d', celemek: '#2b2e38', rambut: '#4a2f2a', rambutGaya: 'kuncir', cewek: 1, lengan: 'panjang', kulit: KULIT[0] },
   waiter3: { baju: '#fbfbf6', dalam: '#4aa86a', kerah: '#23252d', celana: '#23252d', celemek: '#2b2e38', rambut: '#1f171a', rambutGaya: 'peci', topi: '#23252d', lengan: 'panjang', kulit: KULIT[2], tinggi: 1.04 },
+  ob: { baju: '#4f7fa8', dalam: '#f0ead8', kerah: '#2f567a', celana: '#2f3a4a', rambut: '#231a1c', rambutGaya: 'topi', topi: '#2f567a', kulit: KULIT[2] },
   belanja: { baju: '#5f8f52', celana: '#3a3f4e', rambut: '#2a1c1e', rambutGaya: 'caping', kulit: KULIT[2], tas: '#c9793a' }
 };
 const GAYA_KURIR = { baju: '#2f9a52', dalam: '#262a33', kerah: '#262a33', celana: '#2f3442', rambut: '#1f1a1c', rambutGaya: 'poni', lengan: 'panjang', kulit: KULIT[2], sepatu: '#2a2c33', tas: '#2f9a52' };
