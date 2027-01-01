@@ -12,7 +12,7 @@ const TEMPAT = [
 // meja makan: dua yang pertama selalu ada, sisanya bertambah tiap level
 const MEJA0 = [[-3.05, -1.95], [3.15, -1.95]], MEJAX = [[], [], [[-5.6, .2], [5.6, .2]], [[-5.6, .2], [5.6, .2], [-5.6, 2.6], [5.6, 2.6]], [[-5.6, .2], [5.6, .2], [-5.6, 2.6], [5.6, 2.6], [-5.6, 4.95], [5.6, 4.95]], [[-5.6, .2], [5.6, .2], [-5.6, 2.6], [5.6, 2.6], [-8.8, .2], [8.8, .2], [-8.8, 2.6], [8.8, 2.6], [-11.9, 1.4], [11.9, 1.4]]];
 // ruko level 4 bisa dilebarkan ke kiri dan kanan: 4, 4+, 4++, 4+++
-let LB4 = 0; const X4 = (b = LB4) => [7, 10.1, 13.2, 14.8][b], ZI4 = 10.6, ZB4 = 15.6, meja0 = l => l === 4 ? [] : MEJA0, LEBAR_H = [1500000, 2500000, 4000000], LEBAR_T = [30, 35, 40], SEJUK_B = [2, 3, 4, 5], n4 = b => '4' + '+'.repeat(b);
+let LB4 = 0; const X4 = (b = LB4) => [7, 10.1, 13.2, 14.8][b], ZI4 = 10.6, ZB4 = 15.6, meja0 = l => l === 4 ? [] : MEJA0, LEBAR_H = [2000000, 3500000, 6000000], LEBAR_T = [30, 35, 40], SEJUK_B = [2, 3, 4, 5], n4 = b => '4' + '+'.repeat(b);
 const meja4 = b => { const L = []; for (const s of [-1, 1]) { for (const z of [.2, 2.6, 4.95, 7.4, 13.2]) L.push([s * 5.6, z]); if (b > 0) for (const z of [.2, 2.6]) L.push([s * 8.8, z]); if (b > 1) for (const z of [.2, 2.6]) L.push([s * 11.9, z]); if (b > 2) for (const x of [8.8, 11.9]) L.push([s * x, 4.95]); if (b > 0) L.push([s * 8.8, 13.2]); } return L; };
 Object.defineProperty(MEJAX, 4, { get: () => meja4(LB4) }); Object.defineProperty(TEMPAT[4], 'spd', { get: () => [Math.min(X4() + .2, 14), -4.8] });
 const kasX = l => TEMPAT[l].xl - .6;

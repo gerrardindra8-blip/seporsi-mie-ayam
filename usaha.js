@@ -4,28 +4,28 @@ const rb = n => n * 1000;
 // harga[i] = biaya naik ke level i + 1; mulai = level awal; gaji = upah per hari di tiap level
 const KEND = { nama: ['', 'Otoped', 'Sepeda butut', 'Motor matic', 'Drone tumpang', 'Pintu ajaib'], laju: [0, 6.4, 9, 14, 22, 22], pose: ['', 'otoped', 'sepeda', 'motor', 'motor', 'diam'] }, MUATAN = [10, 16, 26, 44, 80];
 const NAIK = {
-  gerobak: { app: 'toko', nama: 'Gerobak', mulai: 0, harga: [rb(150), rb(500), rb(1500), rb(4000), rb(10000)], sebut: ['Gerobak lebar', 'Lapak di rumput', 'Kios street food', 'Ruko sendiri', 'Resto VIP tepi sungai'], dasar: 'Gerobak biru' },
-  gas: { app: 'toko', nama: 'Gas LPG', mulai: 1, harga: [0, rb(80), rb(200), rb(450), rb(1000)], sebut: ['Melon 3 kg', 'Tabung 5 kg', 'Tabung 12 kg', 'Tabung ganda', 'Tabung 50 kg'], efek: l => `${GAS_ISI[l - 1]} porsi, mie matang ${GAS_MATANG[l - 1].toLocaleString('id-ID')} detik` },
-  panci: { app: 'toko', nama: 'Baskom rebus', mulai: 1, harga: [0, rb(100), rb(350), rb(1200), rb(3500)], sebut: ['Baskom aluminium', 'Baskom besar', 'Baskom tembaga', 'Baskom baja', 'Baskom emas'] },
-  freezer: { app: 'toko', nama: 'Freezer', mulai: 0, harga: [rb(120), rb(300), rb(650), rb(1300), rb(2600)], sebut: ['Freezer peti', 'Freezer besar', 'Lemari dingin', 'Showcase ganda', 'Ruang pendingin'], dasar: 'Kotak es' },
-  mejaes: { app: 'toko', nama: 'Meja minuman', mulai: 1, harga: [0, rb(90), rb(280), rb(900), rb(2800)], sebut: ['Meja es', 'Kotak es bening', 'Dispenser keran', 'Bar es otomatis', 'Bar premium'] },
-  pisau: { app: 'toko', nama: 'Pisau potong', mulai: 1, harga: [0, rb(70), rb(220), rb(750), rb(2200)], sebut: ['Pisau dapur', 'Pisau santoku', 'Pisau chef', 'Pisau Damaskus', 'Parang emas'] },
-  mejakas: { app: 'toko', nama: 'Meja kasir', mulai: 1, harga: [0, rb(100), rb(320), rb(1100), rb(3200)], sebut: ['Laci tunai', 'Papan QRIS', 'Mesin tap NFC', 'Kasir layar sentuh', 'Kasir pindai wajah'] },
-  kendaraan: { app: 'toko', nama: 'Kendaraan', mulai: 1, harga: [0, rb(120), rb(600), rb(2500), rb(7000)], sebut: KEND.nama.slice(1) },
-  penjaga: { app: 'toko', nama: 'Penjaga', mulai: 0, sewa: 1, harga: [rb(40), rb(80), rb(160), rb(320), rb(600)], gaji: [rb(15), rb(30), rb(55), rb(90), rb(140)], sebut: ['Hansip Udin', 'Satpam Bowo', 'Jawara Jampang', 'Pegulat Togar', 'Komandan Baja'], efek: l => `Tangkap yang kabur ${[35, 50, 68, 85, 100][l - 1]}%, kuat lawan ormas level ${l}` },
-  borongan: { app: 'skill', nama: 'Racik borongan', mulai: 1, harga: [0, rb(120), rb(400), rb(1500), rb(5000)] },
-  cepat: { app: 'skill', nama: 'Tangan cepat', mulai: 1, harga: [0, rb(60), rb(150), rb(350), rb(800)], efek: l => `${l > 1 ? `Aduk dan cuci ${(l - 1) * 35}% lebih cepat` : 'Kecepatan biasa'}${POTONG_X[l - 1] > 1 ? `, sekali potong ${POTONG_X[l - 1]} irisan` : ''}` },
-  ramah: { app: 'skill', nama: 'Ramah', mulai: 1, harga: [0, rb(60), rb(150), rb(350), rb(800)], efek: l => l > 1 ? `Pembeli ${(l - 1) * 15}% lebih sabar, tip +${(l - 1) * 25}%` : 'Kesabaran dan tip biasa' },
-  tawar: { app: 'skill', nama: 'Jago tawar', mulai: 1, harga: [0, rb(60), rb(150), rb(350), rb(800)], efek: l => l > 1 ? `Belanja lebih murah ${(l - 1) * 5}%` : 'Belanja harga biasa' },
-  segar: { app: 'skill', nama: 'Jago minuman', mulai: 1, harga: [0, rb(60), rb(150), rb(350), rb(800)] },
-  cuci: { app: 'karyawan', nama: 'Tukang cuci', orang: 'Ujang', mulai: 0, sewa: 1, harga: [rb(50), rb(90), rb(180), rb(350), rb(700)], gaji: [rb(10), rb(18), rb(30), rb(60), rb(120)], jeda: [8, 5.8, 3.8, 2.2, 1], isi: [2, 3, 4, 6, 10] },
-  potong: { app: 'karyawan', nama: 'Tukang potong', orang: 'Neng Rina', mulai: 0, sewa: 1, harga: [rb(50), rb(90), rb(180), rb(350), rb(700)], gaji: [rb(10), rb(18), rb(30), rb(60), rb(120)], jeda: [8, 5.8, 3.8, 2.2, 1], isi: [1, 1, 2, 3, 5] },
-  koki: { app: 'karyawan', nama: 'Koki 1', orang: 'Mas Dedi', mulai: 0, sewa: 1, harga: [rb(120), rb(200), rb(400), rb(800), rb(1600)], gaji: [rb(20), rb(35), rb(60), rb(110), rb(200)], jeda: [8, 5.8, 3.8, 2.4, 1.4], isi: [1, 1, 1, 1, 1] },
-  koki2: { app: 'karyawan', nama: 'Koki 2', orang: 'Mbak Ayu', mulai: 0, sewa: 1, harga: [rb(120), rb(200), rb(400), rb(800), rb(1600)], gaji: [rb(20), rb(35), rb(60), rb(110), rb(200)], jeda: [8, 5.8, 3.8, 2.4, 1.4], isi: [1, 1, 1, 1, 1] },
-  koki3: { app: 'karyawan', nama: 'Koki 3', orang: 'Pak Gatot', mulai: 0, sewa: 1, harga: [rb(120), rb(200), rb(400), rb(800), rb(1600)], gaji: [rb(20), rb(35), rb(60), rb(110), rb(200)], jeda: [8, 5.8, 3.8, 2.4, 1.4], isi: [1, 1, 1, 1, 1] },
-  minum: { app: 'karyawan', nama: 'Tukang minuman', orang: 'Mbak Lala', mulai: 0, sewa: 1, harga: [rb(60), rb(110), rb(220), rb(420), rb(850)], gaji: [rb(10), rb(18), rb(30), rb(60), rb(120)], jeda: [8, 5.8, 3.8, 2.2, 1], isi: [1, 1, 2, 3, 5] },
-  kasir: { app: 'karyawan', nama: 'Kasir', orang: 'Mbak Sinta', mulai: 0, sewa: 1, harga: [rb(60), rb(110), rb(220), rb(420), rb(850)], gaji: [rb(10), rb(18), rb(30), rb(60), rb(120)], jeda: [3, 2, 1.5, 1, .5], isi: [1, 1, 1, 1, 1] },
-  belanja: { app: 'karyawan', nama: 'Kurir belanja', orang: 'Bang Jali', mulai: 0, sewa: 1, harga: [rb(80), rb(140), rb(260), rb(500), rb(1000)], gaji: [rb(15), rb(25), rb(45), rb(80), rb(150)], jeda: [18, 13, 8, 4.5, 2.2], isi: [1, 1, 1, 1, 1] }
+  gerobak: { app: 'toko', nama: 'Gerobak', mulai: 0, harga: [rb(200), rb(600), rb(2000), rb(6000), rb(18000)], sebut: ['Gerobak lebar', 'Lapak di rumput', 'Kios street food', 'Ruko sendiri', 'Resto VIP tepi sungai'], dasar: 'Gerobak biru' },
+  gas: { app: 'toko', nama: 'Gas LPG', mulai: 1, harga: [0, rb(75), rb(250), rb(700), rb(2000)], sebut: ['Melon 3 kg', 'Tabung 5 kg', 'Tabung 12 kg', 'Tabung ganda', 'Tabung 50 kg'], efek: l => `${GAS_ISI[l - 1]} porsi, mie matang ${GAS_MATANG[l - 1].toLocaleString('id-ID')} detik` },
+  panci: { app: 'toko', nama: 'Baskom rebus', mulai: 1, harga: [0, rb(90), rb(400), rb(1400), rb(5000)], sebut: ['Baskom aluminium', 'Baskom besar', 'Baskom tembaga', 'Baskom baja', 'Baskom emas'] },
+  freezer: { app: 'toko', nama: 'Freezer', mulai: 0, harga: [rb(100), rb(300), rb(800), rb(2200), rb(6000)], sebut: ['Freezer peti', 'Freezer besar', 'Lemari dingin', 'Showcase ganda', 'Ruang pendingin'], dasar: 'Kotak es' },
+  mejaes: { app: 'toko', nama: 'Meja minuman', mulai: 1, harga: [0, rb(80), rb(300), rb(1100), rb(4000)], sebut: ['Meja es', 'Kotak es bening', 'Dispenser keran', 'Bar es otomatis', 'Bar premium'] },
+  pisau: { app: 'toko', nama: 'Pisau potong', mulai: 1, harga: [0, rb(60), rb(240), rb(800), rb(3000)], sebut: ['Pisau dapur', 'Pisau santoku', 'Pisau chef', 'Pisau Damaskus', 'Parang emas'] },
+  mejakas: { app: 'toko', nama: 'Meja kasir', mulai: 1, harga: [0, rb(90), rb(350), rb(1300), rb(4500)], sebut: ['Laci tunai', 'Papan QRIS', 'Mesin tap NFC', 'Kasir layar sentuh', 'Kasir pindai wajah'] },
+  kendaraan: { app: 'toko', nama: 'Kendaraan', mulai: 1, harga: [0, rb(120), rb(600), rb(2500), rb(8000)], sebut: KEND.nama.slice(1) },
+  penjaga: { app: 'toko', nama: 'Penjaga', mulai: 0, sewa: 1, harga: [rb(50), rb(120), rb(300), rb(800), rb(2000)], gaji: [rb(10), rb(25), rb(55), rb(110), rb(220)], sebut: ['Hansip Udin', 'Satpam Bowo', 'Jawara Jampang', 'Pegulat Togar', 'Komandan Baja'], efek: l => `Tangkap yang kabur ${[35, 50, 68, 85, 100][l - 1]}%, kuat lawan ormas level ${l}` },
+  borongan: { app: 'skill', nama: 'Racik borongan', mulai: 1, harga: [0, rb(120), rb(500), rb(1800), rb(7000)] },
+  cepat: { app: 'skill', nama: 'Tangan cepat', mulai: 1, harga: [0, rb(50), rb(180), rb(600), rb(1800)], efek: l => `${l > 1 ? `Aduk dan cuci ${(l - 1) * 35}% lebih cepat` : 'Kecepatan biasa'}${POTONG_X[l - 1] > 1 ? `, sekali potong ${POTONG_X[l - 1]} irisan` : ''}` },
+  ramah: { app: 'skill', nama: 'Ramah', mulai: 1, harga: [0, rb(50), rb(180), rb(600), rb(1800)], efek: l => l > 1 ? `Pembeli ${(l - 1) * 15}% lebih sabar, tip +${(l - 1) * 25}%` : 'Kesabaran dan tip biasa' },
+  tawar: { app: 'skill', nama: 'Jago tawar', mulai: 1, harga: [0, rb(50), rb(180), rb(600), rb(1800)], efek: l => l > 1 ? `Belanja lebih murah ${(l - 1) * 5}%` : 'Belanja harga biasa' },
+  segar: { app: 'skill', nama: 'Jago minuman', mulai: 1, harga: [0, rb(50), rb(180), rb(600), rb(1800)] },
+  cuci: { app: 'karyawan', nama: 'Tukang cuci', orang: 'Ujang', mulai: 0, sewa: 1, harga: [rb(50), rb(120), rb(300), rb(900), rb(2400)], gaji: [rb(10), rb(20), rb(40), rb(80), rb(160)], jeda: [8, 5.8, 3.8, 2.2, 1], isi: [2, 3, 4, 6, 10] },
+  potong: { app: 'karyawan', nama: 'Tukang potong', orang: 'Neng Rina', mulai: 0, sewa: 1, harga: [rb(50), rb(120), rb(300), rb(900), rb(2400)], gaji: [rb(10), rb(20), rb(40), rb(80), rb(160)], jeda: [8, 5.8, 3.8, 2.2, 1], isi: [1, 1, 2, 3, 5] },
+  koki: { app: 'karyawan', nama: 'Koki 1', orang: 'Mas Dedi', mulai: 0, sewa: 1, harga: [rb(100), rb(250), rb(650), rb(1700), rb(4500)], gaji: [rb(20), rb(40), rb(80), rb(160), rb(300)], jeda: [8, 5.8, 3.8, 2.4, 1.4], isi: [1, 1, 1, 1, 1] },
+  koki2: { app: 'karyawan', nama: 'Koki 2', orang: 'Mbak Ayu', mulai: 0, sewa: 1, harga: [rb(150), rb(350), rb(850), rb(2200), rb(5500)], gaji: [rb(20), rb(40), rb(80), rb(160), rb(300)], jeda: [8, 5.8, 3.8, 2.4, 1.4], isi: [1, 1, 1, 1, 1] },
+  koki3: { app: 'karyawan', nama: 'Koki 3', orang: 'Pak Gatot', mulai: 0, sewa: 1, harga: [rb(250), rb(500), rb(1100), rb(2800), rb(7000)], gaji: [rb(20), rb(40), rb(80), rb(160), rb(300)], jeda: [8, 5.8, 3.8, 2.4, 1.4], isi: [1, 1, 1, 1, 1] },
+  minum: { app: 'karyawan', nama: 'Tukang minuman', orang: 'Mbak Lala', mulai: 0, sewa: 1, harga: [rb(60), rb(140), rb(350), rb(1000), rb(2600)], gaji: [rb(10), rb(20), rb(40), rb(80), rb(160)], jeda: [8, 5.8, 3.8, 2.2, 1], isi: [1, 1, 2, 3, 5] },
+  kasir: { app: 'karyawan', nama: 'Kasir', orang: 'Mbak Sinta', mulai: 0, sewa: 1, harga: [rb(60), rb(140), rb(350), rb(1000), rb(2600)], gaji: [rb(10), rb(20), rb(40), rb(80), rb(160)], jeda: [3, 2, 1.5, 1, .5], isi: [1, 1, 1, 1, 1] },
+  belanja: { app: 'karyawan', nama: 'Kurir belanja', orang: 'Bang Jali', mulai: 0, sewa: 1, harga: [rb(80), rb(180), rb(450), rb(1200), rb(3200)], gaji: [rb(15), rb(30), rb(60), rb(110), rb(200)], jeda: [18, 13, 8, 4.5, 2.2], isi: [1, 1, 1, 1, 1] }
 };
 const GAS_ISI = [14, 30, 70, 160, 400], GAS_HARGA = [rb(18), rb(32), rb(60), rb(110), rb(220)], GAS_MATANG = [5, 4.4, 3.8, 3.2, 2.6], POTONG_X = [1, 1, 2, 2, 3], SEKALI = [1, 1, 2, 4, 6];
 // per level: mangkuk sekali racik; per level gerobak: panjang antrean, mangkuk bersih, dan wadah bahan
@@ -34,11 +34,11 @@ const TUMPUK_N = [6, 12, 14, 16, 18, 20], TUMPUK_S = [1, 1, 1, .92, .84, .84], P
 const DATANG_T = [18, 11, 7, 4.4, 2.8, 1.8], DATANG_N = [1, 1, 2, 3, 4, 5], DATANG_V = [0, .12, .26, .42, .6, .8], ONLINE_X = [1.7, 1.25, 1, .85, .7, .6];
 // bahan premium: resep dibeli dulu di HP, bahannya dijual di lapak Juragan Laut
 const PREM = {
-  kambing: { nama: 'Kambing', menu: 'kambing', beli: rb(25), jual: rb(8), harga: [rb(60), rb(90), rb(150), rb(240), rb(360)] },
-  tuna: { nama: 'Tuna', menu: 'tuna', beli: rb(35), jual: rb(12), harga: [rb(150), rb(140), rb(220), rb(340), rb(500)] },
-  wagyu: { nama: 'Wagyu', menu: 'wagyu', beli: rb(60), jual: rb(20), harga: [rb(350), rb(220), rb(340), rb(520), rb(780)] },
-  lobster: { nama: 'Lobster', menu: 'lobster', beli: rb(100), jual: rb(35), harga: [rb(700), rb(380), rb(560), rb(850), rb(1200)] },
-  kaviar: { nama: 'Kaviar', menu: 'kaviar', beli: rb(175), jual: rb(60), harga: [rb(1500), rb(650), rb(950), rb(1400), rb(2000)] }
+  kambing: { nama: 'Kambing', menu: 'kambing', beli: rb(20), jual: rb(10), harga: [rb(75), rb(90), rb(160), rb(300), rb(550)] },
+  tuna: { nama: 'Tuna', menu: 'tuna', beli: rb(30), jual: rb(16), harga: [rb(200), rb(200), rb(350), rb(600), rb(1000)] },
+  wagyu: { nama: 'Wagyu', menu: 'wagyu', beli: rb(50), jual: rb(28), harga: [rb(500), rb(350), rb(600), rb(1000), rb(1800)] },
+  lobster: { nama: 'Lobster', menu: 'lobster', beli: rb(85), jual: rb(45), harga: [rb(1200), rb(700), rb(1200), rb(2000), rb(3500)] },
+  kaviar: { nama: 'Kaviar', menu: 'kaviar', beli: rb(150), jual: rb(75), harga: [rb(3000), rb(1500), rb(2500), rb(4000), rb(7000)] }
 }, PREMIUM = Object.keys(PREM);
 for (const k of PREMIUM) NAIK['r_' + k] = { app: 'resep', nama: 'Mie ayam ' + PREM[k].menu, mulai: 0, harga: PREM[k].harga, resep: k, efek: l => `Tambahan harga ${(PREM[k].jual * (1 + .2 * (l - 1)) / 1000).toLocaleString('id-ID')} ribu per mangkuk` };
 // ormas: makin tinggi level makin banyak orang, makin mahal, makin beringas
@@ -46,8 +46,8 @@ const ORMAS = [
   { nama: 'Karang Gabut', jatah: rb(15), w: '#5a2438', w2: '#2a1a28', topi: 'topi', n: 2, tinggi: 1.12, buka: 'Permisi, Bang. Uang keamanan bulan ini.', tolak: 'Oh, gitu ya, Bang?', ancam: 'Kalau ditolak, mereka nongkrong dan pembeli jadi gelisah.' },
   { nama: 'Laskar Kopi Pahit', jatah: rb(30), w: '#4a3420', w2: '#d8a24a', topi: 'topi', n: 2, tinggi: 1.15, buka: 'Bang, setoran buat ngopi anak-anak.', tolak: 'Wah, pelit amat, Bang.', ancam: 'Kalau ditolak, pembeli gelisah lebih cepat.' },
   { nama: 'Barisan Sandal Jepit', jatah: rb(60), w: '#1f4a44', w2: '#e2503c', topi: 'peci', n: 3, tinggi: 1.16, buka: 'Ini wilayah kami, Bang. Ada iurannya.', tolak: 'Mangkuknya bagus ya. Sayang kalau pecah.', ancam: 'Kalau ditolak, dua mangkukmu pecah.' },
-  { nama: 'Gerombolan Kumis Baja', jatah: rb(120), w: '#26262e', w2: '#c9301f', topi: 'peci', n: 3, tinggi: 1.2, buka: 'Bang! Jatah minggu ini mana?', tolak: 'Angkut bahannya!', ancam: 'Kalau ditolak, mangkuk pecah dan bahan diangkut.' },
-  { nama: 'Pasukan Macan Ompong', jatah: rb(250), w: '#c98a1e', w2: '#1d1a20', topi: 'topi', n: 4, tinggi: 1.24, buka: 'Siapa yang izinin jualan di sini, hah?', tolak: 'Laci uangnya sekalian!', ancam: 'Kalau ditolak, mangkuk pecah, bahan diangkut, dan laci uang dikuras.' }
+  { nama: 'Gerombolan Kumis Baja', jatah: rb(150), w: '#26262e', w2: '#c9301f', topi: 'peci', n: 3, tinggi: 1.2, buka: 'Bang! Jatah minggu ini mana?', tolak: 'Angkut bahannya!', ancam: 'Kalau ditolak, mangkuk pecah dan bahan diangkut.' },
+  { nama: 'Pasukan Macan Ompong', jatah: rb(400), w: '#c98a1e', w2: '#1d1a20', topi: 'topi', n: 4, tinggi: 1.24, buka: 'Siapa yang izinin jualan di sini, hah?', tolak: 'Laci uangnya sekalian!', ancam: 'Kalau ditolak, mangkuk pecah, bahan diangkut, dan laci uang dikuras.' }
 ];
 const gayaOrmas = l => { const O = ORMAS[l - 1], K = ['#a5704a', '#96623f', '#b07a52', '#8c5a3a']; return Array.from({ length: O.n }, (_, i) => ({ baju: O.w, pola: { [O.w]: [l === 5 ? 1 : 3, O.w2] }, celana: l === 2 ? '#3a3f34' : '#22222c', lengan: 'pendek', sepatu: '#1d1a20', sol: '#1d1a20', rambut: '#1d1618', rambutGaya: i % 2 ? 'peci' : O.topi, topi: i % 2 ? '#1d1a20' : O.w2, kulit: K[i], gemuk: 1, kumis: l > 3 || i < 2 ? 1 : 0, tinggi: O.tinggi + (i ? -.05 - i * .01 : .04) })); };
 const GAYA_JAGA = [
