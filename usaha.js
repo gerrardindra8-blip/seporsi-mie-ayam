@@ -25,8 +25,10 @@ const NAIK = {
   koki3: { app: 'karyawan', nama: 'Koki 3', orang: 'Pak Gatot', mulai: 0, sewa: 1, harga: [rb(250), rb(500), rb(1100), rb(2800), rb(7000)], gaji: [rb(20), rb(40), rb(80), rb(160), rb(300)], jeda: [8, 5.8, 3.8, 2.4, 1.4], isi: [1, 1, 1, 1, 1] },
   minum: { app: 'karyawan', nama: 'Tukang minuman', orang: 'Mbak Lala', mulai: 0, sewa: 1, harga: [rb(60), rb(140), rb(350), rb(1000), rb(2600)], gaji: [rb(10), rb(20), rb(40), rb(80), rb(160)], jeda: [8, 5.8, 3.8, 2.2, 1], isi: [1, 1, 2, 3, 5] },
   kasir: { app: 'karyawan', nama: 'Kasir', orang: 'Mbak Sinta', mulai: 0, sewa: 1, harga: [rb(60), rb(140), rb(350), rb(1000), rb(2600)], gaji: [rb(10), rb(20), rb(40), rb(80), rb(160)], jeda: [3, 2, 1.5, 1, .5], isi: [1, 1, 1, 1, 1] },
+  waiter: { app: 'karyawan', nama: 'Waiter', orang: 'Mas Bagas', mulai: 0, sewa: 1, harga: [rb(70), rb(160), rb(400), rb(1100), rb(2800)], gaji: [rb(10), rb(20), rb(40), rb(80), rb(160)], jeda: [1, 1, 1, 1, 1], isi: [1, 2, 3, 4, 6] },
   belanja: { app: 'karyawan', nama: 'Kurir belanja', orang: 'Bang Jali', mulai: 0, sewa: 1, harga: [rb(80), rb(180), rb(450), rb(1200), rb(3200)], gaji: [rb(15), rb(30), rb(60), rb(110), rb(200)], jeda: [18, 13, 8, 4.5, 2.2], isi: [1, 1, 1, 1, 1] }
 };
+const WAITER_V = [2.2, 2.8, 3.6, 5, 7.5]; // langkah waiter, meter per detik
 const GAS_ISI = [14, 30, 70, 160, 400], GAS_HARGA = [rb(18), rb(32), rb(60), rb(110), rb(220)], GAS_MATANG = [5, 4.4, 3.8, 3.2, 2.6], POTONG_X = [1, 1, 2, 2, 3], SEKALI = [1, 1, 2, 4, 6];
 // per level: mangkuk sekali racik; per level gerobak: panjang antrean, mangkuk bersih, dan wadah bahan
 const TUMPUK_N = [6, 12, 14, 16, 18, 20], TUMPUK_S = [1, 1, 1, .92, .84, .84], PANCI_N = [3, 6, 10, 15, 20], PANCI_S = [1, 1.04, 1.08, 1.12, 1.16], BOR = [1, 2, 5, 10, 20], ANTRE_N = [1, 3, 6, 10, 15, 19], MANGKUK_N = [6, 9, 18, 34, 60, 80], WADAH_N = [15, 35, 65, 120, 200, 320], ORANG_N = [0, 14, 18, 26, 34, 40];
@@ -64,6 +66,7 @@ const GAYA_KERJA = {
   koki: { baju: '#fbf8f0', celana: '#33384a', celemek: '#c9402c', rambut: '#231a1c', rambutGaya: 'peci', topi: '#fbf8f0', lengan: 'panjang', kulit: KULIT[1] },
   koki2: { baju: '#fbf8f0', celana: '#33384a', celemek: '#2f86d8', rambut: '#3a2226', rambutGaya: 'kuncir', cewek: 1, lengan: 'panjang', kulit: KULIT[0] },
   koki3: { baju: '#fbf8f0', celana: '#33384a', celemek: '#4aa86a', rambut: '#c9ccd2', rambutGaya: 'peci', topi: '#fbf8f0', lengan: 'panjang', gemuk: 1, kumis: 1, kulit: KULIT[2], tinggi: 1.05 },
+  waiter: { baju: '#fbfbf6', dalam: '#c9402c', kerah: '#23252d', celana: '#23252d', celemek: '#2b2e38', rambut: '#2a1c1e', rambutGaya: 'poni', lengan: 'panjang', kulit: KULIT[1] },
   belanja: { baju: '#5f8f52', celana: '#3a3f4e', rambut: '#2a1c1e', rambutGaya: 'caping', kulit: KULIT[2], tas: '#c9793a' }
 };
 const GAYA_KURIR = { baju: '#2f9a52', dalam: '#262a33', kerah: '#262a33', celana: '#2f3442', rambut: '#1f1a1c', rambutGaya: 'poni', lengan: 'panjang', kulit: KULIT[2], sepatu: '#2a2c33', tas: '#2f9a52' };
