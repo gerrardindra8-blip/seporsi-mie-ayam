@@ -2,7 +2,7 @@
 'use strict';
 const rb = n => n * 1000;
 // harga[i] = biaya naik ke level i + 1; mulai = level awal; gaji = upah per hari di tiap level
-const KEND = { nama: ['', 'Otoped', 'Sepeda butut', 'Motor matic', 'Drone tumpang', 'Pintu ajaib'], laju: [0, 6.4, 9, 14, 22, 22], pose: ['', 'otoped', 'sepeda', 'motor', 'motor', 'diam'], kurir: [1, 1, .88, .7, .55, .4] };
+const KEND = { nama: ['', 'Otoped', 'Sepeda butut', 'Motor matic', 'Drone tumpang', 'Pintu ajaib'], laju: [0, 6.4, 9, 14, 22, 22], pose: ['', 'otoped', 'sepeda', 'motor', 'motor', 'diam'] }, MUATAN = [10, 16, 26, 44, 80];
 const NAIK = {
   gerobak: { app: 'toko', nama: 'Gerobak', mulai: 0, harga: [rb(150), rb(500), rb(1500), rb(4000), rb(10000)], sebut: ['Gerobak lebar', 'Lapak di rumput', 'Kios street food', 'Ruko sendiri', 'Rumah makan pekarangan'], dasar: 'Gerobak biru' },
   gas: { app: 'toko', nama: 'Gas LPG', mulai: 1, harga: [0, rb(80), rb(200), rb(450), rb(1000)], sebut: ['Melon 3 kg', 'Tabung 5 kg', 'Tabung 12 kg', 'Tabung ganda', 'Tabung 50 kg'], efek: l => `${GAS_ISI[l - 1]} porsi, mie matang ${GAS_MATANG[l - 1].toLocaleString('id-ID')} detik` },
