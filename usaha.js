@@ -3,6 +3,7 @@
 const rb = n => n * 1000;
 // harga[i] = biaya naik ke level i + 1; mulai = level awal; gaji = upah per hari di tiap level
 const KEND = { nama: ['', 'Otoped', 'Sepeda butut', 'Motor matic', 'Drone tumpang', 'Motor balap'], laju: [0, 6.4, 9, 14, 22, 30], pose: ['', 'otoped', 'sepeda', 'motor', 'motor', 'balap'] }, MUATAN = [10, 16, 26, 44, 80];
+const USIR = [.3, .45, .6, .8, 1]; // peluang penjaga mencegat pengamen, ondel-ondel, manusia silver, badut, dan ormas
 const NAIK = {
   gerobak: { app: 'toko', nama: 'Gerobak', mulai: 0, harga: [rb(200), rb(600), rb(2000), rb(6000), rb(18000)], sebut: ['Gerobak lebar', 'Lapak di rumput', 'Kios street food', 'Ruko sendiri', 'Resto VIP tepi sungai'], dasar: 'Gerobak biru' },
   gas: { app: 'toko', nama: 'Gas LPG', mulai: 1, harga: [0, rb(75), rb(250), rb(700), rb(2000)], sebut: ['Melon 3 kg', 'Tabung 5 kg', 'Tabung 12 kg', 'Tabung ganda', 'Tabung 50 kg'], efek: l => `${GAS_ISI[l - 1]} porsi, mie matang ${GAS_MATANG[l - 1].toLocaleString('id-ID')} detik` },
@@ -13,7 +14,7 @@ const NAIK = {
   tong: { app: 'toko', nama: 'Tong sampah', mulai: 1, harga: [0, rb(50), rb(180), rb(600), rb(2000)], sebut: ['Ember plastik', 'Tong beroda', 'Tong pilah dua', 'Tong pilah tiga', 'Bank sampah'] },
   mejakas: { app: 'toko', nama: 'Meja kasir', mulai: 1, harga: [0, rb(90), rb(350), rb(1300), rb(4500)], sebut: ['Laci tunai', 'Papan QRIS', 'Mesin tap NFC', 'Kasir layar sentuh', 'Kasir pindai wajah'] },
   kendaraan: { app: 'toko', nama: 'Kendaraan', mulai: 1, harga: [0, rb(120), rb(600), rb(2500), rb(8000)], sebut: KEND.nama.slice(1) },
-  penjaga: { app: 'toko', nama: 'Penjaga', mulai: 0, sewa: 1, harga: [rb(50), rb(120), rb(300), rb(800), rb(2000)], gaji: [rb(10), rb(25), rb(55), rb(110), rb(220)], sebut: ['Hansip Udin', 'Satpam Bowo', 'Jawara Jampang', 'Pegulat Togar', 'Komandan Baja'], efek: l => `Tangkap yang kabur ${[35, 50, 68, 85, 100][l - 1]}%, kuat lawan ormas level ${l}` },
+  penjaga: { app: 'toko', nama: 'Penjaga', mulai: 0, sewa: 1, harga: [rb(50), rb(120), rb(300), rb(800), rb(2000)], gaji: [rb(10), rb(25), rb(55), rb(110), rb(220)], sebut: ['Hansip Udin', 'Satpam Bowo', 'Jawara Jampang', 'Pegulat Togar', 'Komandan Baja'], efek: l => `Tangkap yang kabur ${[35, 50, 68, 85, 100][l - 1]}%, usir pengganggu ${USIR[l - 1] * 100}%` },
   borongan: { app: 'skill', nama: 'Racik borongan', mulai: 1, harga: [0, rb(120), rb(500), rb(1800), rb(7000)] },
   cepat: { app: 'skill', nama: 'Tangan cepat', mulai: 1, harga: [0, rb(50), rb(180), rb(600), rb(1800)], efek: l => `${l > 1 ? `Aduk dan cuci ${(l - 1) * 35}% lebih cepat` : 'Kecepatan biasa'}${POTONG_X[l - 1] > 1 ? `, sekali potong ${POTONG_X[l - 1]} irisan` : ''}` },
   ramah: { app: 'skill', nama: 'Ramah', mulai: 1, harga: [0, rb(50), rb(180), rb(600), rb(1800)], efek: l => l > 1 ? `Pembeli ${(l - 1) * 15}% lebih sabar, tip +${(l - 1) * 25}%` : 'Kesabaran dan tip biasa' },
